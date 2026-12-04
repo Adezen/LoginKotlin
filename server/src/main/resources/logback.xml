@@ -1,0 +1,12 @@
+<!-- Configura los mensajes que el servidor escribe en la consola.
+     level="INFO": solo mensajes importantes (sin el montón de DEBUG). -->
+<configuration>
+    <appender name="CONSOLA" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} %-5level %msg%n</pattern>
+        </encoder>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="CONSOLA"/>
+    </root>
+</configuration>
