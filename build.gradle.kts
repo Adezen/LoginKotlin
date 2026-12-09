@@ -1,4 +1,4 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+//import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     // this is necessary to avoid the plugins to be loaded multiple times
     // in each subproject's classloader
@@ -8,14 +8,14 @@ plugins {
     alias(libs.plugins.composeCompiler) apply false
     alias(libs.plugins.kotlinJvm) apply false
     alias(libs.plugins.kotlinMultiplatform) apply false
-    kotlin("jvm") version "2.3.20"
+    //kotlin("jvm") version "2.3.20"
 }
-repositories {
-    mavenCentral()
-}
-dependencies {
-    testImplementation(kotlin("test"))
-}
-kotlin {
-    jvmToolchain(8)
-}
+//repositories {
+  //  mavenCentral()
+//}
+//dependencies {
+  //  testImplementation(kotlin("test"))
+//}
+//kotlin {
+  //  jvmToolchain(8)
+//}
