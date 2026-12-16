@@ -5,16 +5,19 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -41,6 +44,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.dam.project.domain.ErrorLogin
@@ -56,10 +60,33 @@ private val BordeBoton = Color(0xFF0F294A)
 private val TextoPlaceholder = Color(0xFFD9D9D9)
 private val ColorError = Color(0xFFB91C1C)
 
-private val AnchoFormulario = 256.dp
-private val AltoFila = 50.dp
-private val AnchoEtiqueta = 72.dp
-private val SeparacionEtiquetaCampo = 7.dp
+// Medidas que cambian entre escritorio y móvil
+private data class Medidas(
+    val anchoFormulario: Dp,
+    val altoFila: Dp,
+    val anchoEtiqueta: Dp,
+    val separacion: Dp,
+    val anchoLogo: Dp,
+    val altoLogo: Dp,
+    val bajoLogo: Dp,
+    val entreFilas: Dp,
+    val huecoBoton: Dp,
+    val anchoBoton: Dp,
+    val altoBoton: Dp,
+    val radioBoton: Dp,
+    val textoUsuario: String,
+    val textoPassword: String
+)
+
+private val Escritorio = Medidas(
+    256.dp, 50.dp, 72.dp, 7.dp, 266.dp, 58.dp, 89.dp, 30.dp, 51.dp, 108.dp, 48.dp, 3.dp,
+    "Nombre Usuario", "Contraseña"
+)
+
+private val Movil = Medidas(
+    336.dp, 70.dp, 94.dp, 12.dp, 225.dp, 49.dp, 70.dp, 36.dp, 56.dp, 132.dp, 62.dp, 10.dp,
+    "Introduce aquí tu usuario", "Introduce aquí tu contraseña"
+)
 
 
 @Composable
@@ -71,17 +98,20 @@ fun LoginScreen(vm: LoginViewModel, onLoginOK: (String) -> Unit) {
         estado.usuarioLogueado?.let { onLoginOK(it) }
     }
 
-    Box(
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .background(FondoPantalla)
             .safeDrawingPadding(),
         contentAlignment = Alignment.Center
     ) {
+        // Por debajo de 600 dp de ancho se usa el diseño de móvil
+        val m = if (maxWidth < 600.dp) Movil else Escritorio
+
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(vertical = 16.dp),
+                .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
@@ -89,41 +119,43 @@ fun LoginScreen(vm: LoginViewModel, onLoginOK: (String) -> Unit) {
                 painter = painterResource(Res.drawable.logo_paycraft),
                 contentDescription = "Paycraft",
                 contentScale = ContentScale.Fit,
-                modifier = Modifier.size(width = 266.dp, height = 58.dp)
+                modifier = Modifier.size(width = m.anchoLogo, height = m.altoLogo)
             )
 
-            Spacer(Modifier.height(89.dp))
+            Spacer(Modifier.height(m.bajoLogo))
 
             // Fila: Usuario
             Row(
-                modifier = Modifier.width(AnchoFormulario),
+                modifier = Modifier.widthIn(max = m.anchoFormulario).fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                EtiquetaCampo("Usuario")
-                Spacer(Modifier.width(SeparacionEtiquetaCampo))
+                EtiquetaCampo("Usuario", m)
+                Spacer(Modifier.width(m.separacion))
                 CampoAzul(
                     valor = estado.usuario,
                     onCambio = vm::onUsuarioChange,
-                    placeholder = "Nombre Usuario",
+                    placeholder = m.textoUsuario,
+                    alto = m.altoFila,
                     habilitado = !estado.cargando,
                     opciones = KeyboardOptions(imeAction = ImeAction.Next),
                     modifier = Modifier.weight(1f)
                 )
             }
 
-            Spacer(Modifier.height(30.dp))
+            Spacer(Modifier.height(m.entreFilas))
 
             // Fila: Contraseña
             Row(
-                modifier = Modifier.width(AnchoFormulario),
+                modifier = Modifier.widthIn(max = m.anchoFormulario).fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                EtiquetaCampo("Contraseña")
-                Spacer(Modifier.width(SeparacionEtiquetaCampo))
+                EtiquetaCampo("Contraseña", m)
+                Spacer(Modifier.width(m.separacion))
                 CampoAzul(
                     valor = estado.password,
                     onCambio = vm::onPasswordChange,
-                    placeholder = "Contraseña",
+                    placeholder = m.textoPassword,
+                    alto = m.altoFila,
                     habilitado = !estado.cargando,
                     esPassword = true,
                     opciones = KeyboardOptions(
@@ -138,7 +170,7 @@ fun LoginScreen(vm: LoginViewModel, onLoginOK: (String) -> Unit) {
             // Hueco de 51 dp entre la contraseña y el botón (como en Figma).
             // Si hay un error, se muestra aquí sin mover nada del diseño.
             Box(
-                modifier = Modifier.width(AnchoFormulario).height(51.dp),
+                modifier = Modifier.widthIn(max = m.anchoFormulario).fillMaxWidth().height(m.huecoBoton),
                 contentAlignment = Alignment.Center
             ) {
                 estado.error?.let {
@@ -154,7 +186,7 @@ fun LoginScreen(vm: LoginViewModel, onLoginOK: (String) -> Unit) {
             Button(
                 onClick = vm::login,
                 enabled = estado.puedeEntrar,
-                shape = RoundedCornerShape(3.dp),
+                shape = RoundedCornerShape(m.radioBoton),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = AzulPrincipal,
                     contentColor = Color.White,
@@ -163,7 +195,7 @@ fun LoginScreen(vm: LoginViewModel, onLoginOK: (String) -> Unit) {
                 ),
                 border = BorderStroke(2.dp, BordeBoton),
                 contentPadding = PaddingValues(0.dp),
-                modifier = Modifier.size(width = 108.dp, height = 48.dp)
+                modifier = Modifier.size(width = m.anchoBoton, height = m.altoBoton)
             ) {
                 if (estado.cargando) {
                     CircularProgressIndicator(
@@ -191,11 +223,11 @@ private fun mensajeDe(error: ErrorLogin): String = when (error) {
 
 /** Caja azul con el nombre del campo ("Usuario", "Contraseña"), a la izquierda de cada campo. */
 @Composable
-private fun EtiquetaCampo(texto: String) {
+private fun EtiquetaCampo(texto: String, m: Medidas) {
     val forma = RoundedCornerShape(8.dp)
     Box(
         modifier = Modifier
-            .size(width = AnchoEtiqueta, height = AltoFila)
+            .size(width = m.anchoEtiqueta, height = m.altoFila)
             .background(AzulPrincipal, forma)
             .border(1.dp, BordeCampo, forma),
         contentAlignment = Alignment.Center
@@ -218,6 +250,7 @@ private fun CampoAzul(
     valor: String,
     onCambio: (String) -> Unit,
     placeholder: String,
+    alto: Dp,
     modifier: Modifier = Modifier,
     habilitado: Boolean = true,
     esPassword: Boolean = false,
@@ -236,7 +269,7 @@ private fun CampoAzul(
         keyboardOptions = opciones,
         keyboardActions = acciones,
         modifier = modifier
-            .height(AltoFila)
+            .height(alto)
             .background(AzulPrincipal, forma)
             .border(1.dp, BordeCampo, forma),
         decorationBox = { campoInterior ->
