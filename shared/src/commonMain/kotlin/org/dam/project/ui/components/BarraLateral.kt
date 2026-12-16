@@ -1,9 +1,10 @@
 package org.dam.project.ui.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -12,44 +13,55 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import org.jetbrains.compose.resources.painterResource
-import java.awt.Image
+import androidx.compose.ui.unit.sp
 
 @Composable
 fun BarraLateral(
-    modifier: Modifier = Modifier,
-){
-
+    //seleccionado: String,
+    //onNavegar: (String) -> Unit,
+    //onCerrarSesion: () -> Unit
+) {
     Column(
-        modifier = modifier
+        modifier = Modifier
+            .width(130.dp)
+            .fillMaxHeight()
+            .background(Color(0xFF1B1B3A))
+            .padding(vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        //Image(painter = painterResource())
-        ButtonBarraLateral("Mesas")
-        ButtonBarraLateral("Mesas")
-        ButtonBarraLateral("Mesas")
-        ButtonBarraLateral("Mesas")
-        ButtonBarraLateral("Mesas")
+        //Image(
+            //painter = painterResource(),
+            //contentDescription =
+        //)
+        Spacer(Modifier.height(24.dp))
 
-        Spacer(modifier = Modifier.height(16.dp))
+        ButtonBarraLateral("Mesas")
+        ButtonBarraLateral("Pago")
+        ButtonBarraLateral("Productos")
+        ButtonBarraLateral("Estadisticas")
+        ButtonBarraLateral("Configuracion")
+
+        Spacer(Modifier.weight(1f))
         HorizontalDivider(modifier = Modifier.padding(16.dp))
+
         Button(
-            modifier = Modifier
-                .width(148.dp)
-                .height(35.dp)
-                .background(Color(0xff1d4ed8),RoundedCornerShape(25.dp))
-                .border(3.dp,Color(0xff0f294a),RoundedCornerShape(25.dp))
-                .padding(start = 41.dp,top = 8.dp, end = 42.dp,bottom = 8.dp),
-            onClick = {}
-        ){
-            Text(text = "Cerrar Sesion")
+            onClick = {},//onCerrarSesion,
+            //colors = ButtonDefaults.buttonColors(containerColor = ),
+            shape = RoundedCornerShape(8.dp),
+            modifier = Modifier.padding(horizontal = 8.dp)
+        ) {
+            Text("Cerrar Sesión", fontSize = 9.sp, maxLines = 1)
         }
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun PreviewBarraLateral() {}
+fun PreviewBarraLateral() {
+    BarraLateral()
+}

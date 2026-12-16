@@ -1,5 +1,5 @@
 package org.dam.project.data
 
-class Producto {
-
-}
+data class Producto (
+    val id: Int
+)
