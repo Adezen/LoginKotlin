@@ -43,6 +43,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.dam.project.domain.ErrorLogin
 import org.dam.project.resources.Res
 import org.dam.project.resources.logo_paycraft
 import org.jetbrains.compose.resources.painterResource
@@ -142,7 +143,7 @@ fun LoginScreen(vm: LoginViewModel, onLoginOK: (String) -> Unit) {
             ) {
                 estado.error?.let {
                     Text(
-                        text = it,
+                        text = mensajeDe(it),
                         color = ColorError,
                         fontSize = 13.sp,
                         textAlign = TextAlign.Center
@@ -176,6 +177,15 @@ fun LoginScreen(vm: LoginViewModel, onLoginOK: (String) -> Unit) {
             }
         }
     }
+}
+
+
+/** Mensaje para cada error: qué ha pasado y qué puede hacer el cajero. */
+private fun mensajeDe(error: ErrorLogin): String = when (error) {
+    ErrorLogin.CREDENCIALES_INCORRECTAS -> "Usuario o contraseña incorrectos. Inténtalo de nuevo."
+    ErrorLogin.SERVIDOR_NO_DISPONIBLE -> "No hay conexión con el servidor. Comprueba que está encendido."
+    ErrorLogin.BASE_DE_DATOS_CAIDA -> "La base de datos no responde. Avisa al encargado."
+    ErrorLogin.INESPERADO -> "Ha ocurrido un error. Vuelve a intentarlo."
 }
 
 
