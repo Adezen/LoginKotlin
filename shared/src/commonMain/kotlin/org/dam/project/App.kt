@@ -10,6 +10,14 @@ import androidx.compose.runtime.setValue
 import org.dam.project.data.AuthRepositoryFalso
 import org.dam.project.ui.login.LoginViewModel
 import org.dam.project.ui.login.LoginScreen
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 
 @Composable
 fun App() {
@@ -38,8 +46,26 @@ fun App() {
 
         } else {
             // Ya ha entrado alguien: se muestra la bienvenida con su nombre.
-            // $usuarioLogueado mete el valor de la variable dentro del texto.
-            Text("¡Bienvenido, $usuarioLogueado!")
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
+                horizontalAlignment = Alignment.Start
+            ) {
+
+                // Mensaje de bienvenida.
+                Text("¡Bienvenido, $usuarioLogueado!")
+
+                // Botón para cerrar sesión.
+                Button(
+                    onClick = {
+                        usuarioLogueado = null
+                    }
+                ) {
+                    Text("Cerrar Sesión")
+                }
+            }
         }
     }
 }
