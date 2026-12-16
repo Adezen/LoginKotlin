@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS roles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(80) NOT NULL UNIQUE
+);
+
+ALTER TABLE usuarios ADD COLUMN rol_id INT NULL;
+ALTER TABLE usuarios ADD CONSTRAINT fk_usuarios_rol
+    FOREIGN KEY (rol_id) REFERENCES roles(id);

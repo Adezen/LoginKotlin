@@ -16,8 +16,15 @@ data class LoginPeticion(val usuario: String, val password: String)
 data class LoginRespuesta(
     val ok: Boolean,
     val nombre: String? = null,   // ? = puede ser null (vacío)
-    val mensaje: String? = null
+    val mensaje: String? = null,
+    val usuarioId: Int? = null,
+    val rol: String? = null
 )
 
 // Una fila de la tabla "usuarios" (solo las columnas que necesitamos)
-data class Usuario(val id: Int, val nombre: String, val passwordHash: String)
+data class Usuario(
+    val id: Int,
+    val nombre: String,
+    val passwordHash: String,
+    val rol: Rol? = null
+)

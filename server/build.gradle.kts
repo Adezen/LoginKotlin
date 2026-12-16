@@ -13,6 +13,9 @@ dependencies {
     implementation(libs.mysql.connector)                 // driver para hablar con MySQL
     implementation(libs.jbcrypt)                         // para cifrar contraseñas (hash)
     implementation(libs.logback.classic)                 // muestra los mensajes (logs) en consola
+    testImplementation(libs.kotlin.testJunit)
+    testImplementation(libs.junit)
+    testImplementation(libs.ktor.server.test.host)
 }
 
 // Cuál es la función main que hay que ejecutar
